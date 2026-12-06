@@ -76,14 +76,29 @@ land just after it [measured].
   never a big hit on top of a key word; keep effects out of 1–4 kHz while the voice speaks
   (choose airy/low members or move the cue to a gap) [practice].
 - With music: effects ride 3–10 dB over the music bed (the music's level in the second before
-  the effect) [measured]; duck music 3–6 dB under voice; dip it before hits instead of ducking
-  under every effect.
+  the effect) [measured]; under a voice see "Music bed under narration" below; dip it before
+  hits instead of ducking under every effect.
 - UI foley short (< 150 ms; notifications < 500 ms), bright 2–6 kHz, high-passed; one element
   owns the sub at a time; check the mono fold-down — phones are mono [practice].
 - **Start at once**: first sound within ~0.13 s (pro median) — no silent cold open. **Land the
   ending** at body level, short fade (median 0.27 s), almost no dead air [measured].
 - Master ≈ −14 LUFS integrated, true peak ≤ −1 dBTP (AAC adds up to ~1 dB overshoot); 6 of 7 pro
   films clip after decoding — do not copy that [measured].
+
+### Music bed under narration (from shipped films)
+- Bed level relative to the voice (dB, measured as LUFS difference) depends on **genre**: soft
+  strings/acoustic 9–13 dB under; dense brass/percussion 17–21 dB under (13 dB under was "too
+  loud" for a brass track). Measure and ask; it is a director's choice per track.
+  Hold 0.6–1.5 s, fast attack, slow release; inside an interview keep the bed low the whole shot.
+- Fixed gain + one sidechain (e.g. threshold 0.02 linear ≈ −34 dBFS, ratio 3) per series: keep the same ducking
+  across episodes — "don't bring something that wasn't in the first one".
+- Track shorter than the film: loop the opening section with `acrossfade=d=2` and put the
+  whole track last so its natural ending lands on the logo; trim lead-in/tail silence first
+  (first/last sample with |x| > 0.05). Use separate `-i` inputs — `asplit` of one input gave
+  the wrong total duration.
+- A stop-down (music out) just before the big reveal, then the hit.
+- Different track per episode; series taste is usually stable (e.g. orchestral that starts
+  in suspense and builds) — save it in the style.
 
 ## 5. The cheap-SFX checklist (before delivery)
 
@@ -154,7 +169,7 @@ Save the chosen sound per role as the brand kit and reuse it in every video.
 
 **Music bed from a real track** (what replaced the synthesized bed): cut to the voice length,
 `loudnorm I=-19`, fade in 0.4 s / out 1.2 s, `sidechaincompress` keyed by the voice
-(threshold 0.02, ratio 3, attack 30, release 500) → bed ≈ −29 LUFS against a −16 LUFS voice
+(threshold 0.02 linear ≈ −34 dBFS, ratio 3, attack 30, release 500) → bed ≈ −29 LUFS against a −16 LUFS voice
 (~13 dB under; −32 was judged too low by the client); play it at volume 1 in Remotion (no second gain stage).
 
 **Before posting:** every sound CC0/PDM/CC BY checked on its page, none NC · CC BY credits ready

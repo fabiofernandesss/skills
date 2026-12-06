@@ -162,7 +162,8 @@ defects that a transcript check does not catch, because Whisper fills the missin
 3. **Leading hiss** (~0.3 s "tsiii" in every file): start at max(0.34 s, energy onset − 80 ms).
 4. **Verify each line** with Whisper medium against the text (+ sentinel), regenerate up to 3×;
    tolerate split words ("pre analise" = "preanalise") and loose "a/e/o".
-5. **Generate at the final speed**, never `atempo` afterwards. Rewrite words the voice gets
+5. **Generate at the final speed**, never `atempo` afterwards (this engine has a speed
+   parameter; cloud TTS without one is the exception in `speech-editing.md` §2). Rewrite words the voice gets
    wrong instead of fighting them: "Terceira" came out with an open "é" → "Por fim"; "Primeira:"
    was skipped → "A primeira coisa:".
 6. Join with 0.3 s gaps, clean (highpass 85, afftdn −45, −2 dB at 250 Hz, +3.5 dB shelf at

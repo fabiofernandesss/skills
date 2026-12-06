@@ -67,8 +67,19 @@ storyboard and again before the final render. Each rule says what went wrong and
 - **Never cut a TTS line from Whisper's first-word time**: each generated file opens with
   ~0.3 s of hiss ("tsiii") that Whisper glues to the first word. Skip the first ~0.34 s and start
   at the energy onset.
-- **Never speed up TTS with `atempo`** after generating: it smeared "Faça" into "Passa". Ask the
-  generator for the final speed (e.g. 1.145) instead.
+- **Never `atempo` a TTS engine that has its own speed control**: on a local clone it smeared
+  "Faça" into "Passa" — generate at the final speed (e.g. 1.145). Cloud TTS with no (or a too-narrow) speed
+  setting takes a small `atempo` (1.05–1.10) after generation; above that,
+  consonants smear (`references/speech-editing.md` §2).
+- **Never trust Whisper to prove a cut kept the word**: it "completes" clipped words. Snap cuts
+  to RMS minima, check non-silent borders by bands (fricative vs. pause) and audit every border
+  of the final file (`references/speech-editing.md` §1).
+- **Never stretch the animation to give reading time**: insert silence into the voice and let
+  the word-anchored scene stretch itself.
+- **Never measure music-to-voice ratio after loudnorm + AAC**: the correlation drifts and the
+  number lies. Measure on the stems.
+- **Never use emotion/effect tags in ElevenLabs** narration (`[curious]`, `[softly]`,
+  `[excited]`): whispers and odd tone. Fix words by rewriting the text.
 
 ## Story, images and endings
 
@@ -77,7 +88,23 @@ storyboard and again before the final render. Each rule says what went wrong and
 - **Never hold one shot longer than ~2.5–3 s** in a creator reel (new shot every 1.5–2.5 s).
 - **Never add a @handle / signature end card to client or friend videos** unless asked (his
   own reels do get the follow card).
-- **Never open on black or an empty frame** unless asked: the hook is on screen in 0.5 s.
+- **Never open on black or an empty frame** unless asked: the hook is on screen in 0.5 s
+  (black title cards are for mid-piece cuts only).
+- **Never animate the first frame in from nothing** on social video: frame 0 is the grid
+  thumbnail, so it must already show the title/cards; motion only as continuous movement.
+- **Never put series labels, "EP 01" or chapter stamps on screen** during a documentary-style
+  piece — viewers read them as "made by AI"; the series name goes on the end card.
+- **Never use code rain, binary streams or matrix effects behind titles**: rejected as "looks
+  like AI". Key titles mid-piece = hard cut to black, big white type, one thin accent line.
+- **Never make a cover from an upscaled video frame**: export a still at ≥ final size.
+- **Never use abstract 3D (white architectural model, invented city) for a real place or
+  company**: model the real building from photos, Street View (reference only) and
+  OpenStreetMap footprints, or use real photos.
+- **Never crop a photo's subject**: `contain` on a blurred copy of itself, gentle zoom; full-frame
+  `cover` only for horizontals that survive it.
+- **Never let a meme or reaction clip leak frames**: the next shot starts exactly at
+  `clip.at + clip.dur` on a frame boundary; check the first/last 2 frames of every clip.
+- **Never reuse a clip or photo across episodes of a series**; keep a catalogue per episode.
 - **Never invent numbers, features, UI or testimonials**; never show a number you did not check.
 
 ## Rendering and delivery

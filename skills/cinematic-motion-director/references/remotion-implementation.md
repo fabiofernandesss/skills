@@ -144,6 +144,15 @@ repository for a working example.
 (remotion.config.ts) for reliable GPU rendering. Load models with `useGLTF`/loaders wrapped
 so rendering waits for them (Remotion's `delayRender`/`continueRender` if loading manually).
 
+What made 3D read as premium instead of "AI 3D":
+- Build a **real three.js scene** (objects → lights → camera) with volume, real shadows and
+  matte materials, never flat CSS shapes with painted shadows.
+- Attach a reference motion and **measure** its rhythm, pauses and camera; copy the method only.
+- Approve a still of every moment before animating.
+- Real places get real geometry (see `never-do.md`); mix 3D with real people/footage — pure
+  3D pieces were rejected by audiences that wanted faces.
+- Render with `--gl=angle`.
+
 ## 8. Preview, review, render
 
 ```bash

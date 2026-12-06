@@ -1,6 +1,6 @@
 ---
 name: cinematic-motion-director
-description: Art-directs and builds premium motion-design videos in code (Remotion + React + TypeScript) — kinetic typography, 2.5D/3D camera, parallax, refined easing, cinematic transitions, beat-synced music, UI/product demos with cursor and shape morphs, and real renders. Use when the user wants a motion graphics video, Reel/TikTok/Shorts, explainer, product or SaaS promo, animated title, kinetic-type piece, video ad creative or ad variations, "After Effects-style" animation, or asks to animate a script, voiceover or briefing; also for talking-head edits with captions and "behind the head" effects (person cutout + face tracking: giant word behind the speaker, orbiting cards, checklists under the chin, spotlight, lock-on brackets, effect-showcase reels), for building a full video on top of a finished voiceover (ElevenLabs or any narration) with B-roll and sound bites from YouTube or the user's footage, brand vignettes in a reusable named style (style library: signature features + creative seed), lyric videos synced word by word, short character-acting scenes, news-reaction reels that open on a real headline clipping, and when improving an existing Remotion video ("make this transition smoother", "this looks like a slideshow"). Works inside existing Remotion projects and AI pipelines that generate ad creatives from data.
+description: Art-directs and builds premium motion-design videos in code (Remotion + React + TypeScript) — kinetic typography, 2.5D/3D camera, parallax, refined easing, cinematic transitions, beat-synced music, UI/product demos with cursor and shape morphs, and real renders. Use when the user wants a motion graphics video, Reel/TikTok/Shorts, explainer, product or SaaS promo, animated title, kinetic-type piece, video ad creative or ad variations, "After Effects-style" animation, or asks to animate a script, voiceover or briefing; also for talking-head edits with captions and "behind the head" effects (person cutout + face tracking: giant word behind the speaker, orbiting cards, checklists under the chin, spotlight, lock-on brackets, effect-showcase reels), for building a full video on top of a finished voiceover (ElevenLabs or any narration) with B-roll and sound bites from YouTube or the user's footage, brand vignettes in a reusable named style (style library: signature features + creative seed), lyric videos synced word by word, short character-acting scenes, paper-collage (Vox-like) and cinema-documentary series with real footage, precise speech cuts and late voice re-takes (re-timing map), A/B hook variants and trial Reels, news-reaction reels that open on a real headline clipping, and when improving an existing Remotion video ("make this transition smoother", "this looks like a slideshow"). Works inside existing Remotion projects and AI pipelines that generate ad creatives from data.
 ---
 
 # Cinematic Motion Director
@@ -24,8 +24,8 @@ Identify the mode first; it changes how much you ask and what you deliver.
 | **A. New video** | script, idea, voiceover or briefing | direction + storyboard → project → reviewed render |
 | **B. Ad / template system** | ad creatives, variations, "our app generates videos", existing Remotion project | data-driven composition (zod schema) + variants + batch render path. Read `references/ad-creatives.md` |
 | **C. Revision** | "smoother", "more premium", "too fast", a frame looks wrong | diagnose with frames + `rhythm-audit` → targeted fix → before/after frames |
-| **D. Talking head** | face-to-camera footage, captions/legendas, cut pauses, overlays on a creator video, effects behind the head | transcript → caption style options → cuts, punch-ins, overlays; depth effects via `person-matte.py` + `depth.tsx`. Read `references/talking-head-captions.md` and `references/talking-head-effects.md` |
-| **E. Voiceover edit** | "here's my ElevenLabs voice, build the video", B-roll/cortes from YouTube or own files, sound bites | voice map → footage (rights-checked) → EDIT PLAN → `EditTimeline` render. Read `references/voiceover-and-footage.md` |
+| **D. Talking head** | face-to-camera footage, captions/legendas, cut pauses, overlays on a creator video, effects behind the head | transcript → caption style options → cuts, punch-ins, overlays; depth effects via `person-matte.py` + `depth.tsx`. Read `references/talking-head-captions.md`, `references/talking-head-effects.md` and `references/speech-editing.md` |
+| **E. Voiceover edit** | "here's my ElevenLabs voice, build the video", B-roll/cortes from YouTube or own files, sound bites, documentary series | voice map → footage (rights-checked; Canva/Commons/YouTube in `references/asset-sourcing.md`) → EDIT PLAN → `EditTimeline` render. New voice take later → re-timing map, not hand re-timing (`references/speech-editing.md` §4). Read `references/voiceover-and-footage.md` |
 | **F. Style / vignette** | "same look for another client", channel/podcast opener, "use style X" | pick or save a style from `references/style-library.md`; edit only the Creative seed; deliver every requested format |
 | **G. Lyric video** | music + lyrics, "every word on the beat" | rights check → word timings verified on 10 lines → scene plan approved → 60 fps render. Read `references/lyric-and-word-sync.md` |
 | **H. Character scene** | a mascot/character acting a small story | rig as data → emotion sheet approved → acting beats → contact sheet per scene. Read `references/character-animation.md` |
@@ -112,7 +112,11 @@ build them in parallel (one scene each, same direction file, same cue map), then
    music ↔ cuts, and "does any frame look like an AI template"; name the **worst stretch with
    its exact time, fix only that, re-render, stop**. Re-doing everything throws away what
    already worked and returns another generic version.
-Use `templates/quality-checklist.md`.
+6. *People and facts pass* — names, surnames, job titles, logo order, nothing behind an
+   interviewee window; transcribe the final render and diff it against the approved script
+   (`references/review-and-delivery.md` §2).
+Use `templates/quality-checklist.md`. How clients actually review (phone, voice notes,
+reversals, "did you do this?") is in `references/review-and-delivery.md` §3.
 
 **G — Deliver.** Final render + source + how to edit (where the direction lives, how to
 change text/timing, the render command). State plainly what was rendered and checked, and
@@ -123,6 +127,9 @@ legible on a phone and correctly spelled in the target language · the music is 
 client's or generated in code · no third-party character or brand used as decoration in paid
 work · the contact sheet was reviewed and approved cut by cut. Deliver every requested format
 (e.g. 1920x1080 and 1080x1920) as separate layouts, each with its own spacing pass.
+Always two files: the master (crf 12–15) on disk and a phone copy ≤ 30 MB sized by bitrate,
+cover embedded as `attached_pic`, the caption pasted in the reply, no-music and mute variants
+named when asked "without audio" (`references/review-and-delivery.md` §4–5).
 
 ## Non-negotiables
 
@@ -214,6 +221,9 @@ components when the concept needs something the kit does not have.
 | Building on a finished voiceover; YouTube/own footage, sound bites, rights, EDIT PLAN | `references/voiceover-and-footage.md` |
 | Zones, spacing, zero-overlap rule, the per-shot check | `references/spacing-and-layout.md` |
 | What never to do (negative rules from shipped edits) | `references/never-do.md` |
+| Cutting real speech without eating syllables, speed (footage vs. TTS), voice chains and levels, new voice take without re-timing by hand, reading pauses, HDR/low-res sources | `references/speech-editing.md` |
+| Driving the user's browser, Canva stock video/photos, Commons/Openverse, studying YouTube references, "free beat" licences, ElevenLabs in the browser, HTML→PNG overlays | `references/asset-sourcing.md` |
+| Client review loop, people/facts pass, phone-sized deliveries, covers, Instagram (safe zone, ≤ 3:00, trial Reels) and YouTube upload, renders on a tight disk | `references/review-and-delivery.md` |
 | Other animation skills (whiteboard, Manim, painted characters, code drawing, collage…): when to hand them a scene, what to borrow, cost | `references/animation-skills-ecosystem.md` |
 | Sound effects: roles, sync offsets, run gaps, levels vs voice/music, stop-downs, cheap-SFX checklist, earshot; real sounds and music from Openverse, earshot, Real SFX | `references/sound-design.md` |
 | Named styles (signature features + creative seed), saving a client style, format variants | `references/style-library.md` |
@@ -238,6 +248,7 @@ components when the concept needs something the kit does not have.
 - `scripts/sfx-earshot.py` — SFX track from the earshot bank (252 designed effects as code: clicks, laptop keys, pops, knocks, shutters, dings, whooshes, hits, risers); cues.json of {t, role} → fx.wav aligned on each take's measured onset/peak with pro offsets and run gaps, level set against the voice, audited takes re-rolled (needs an earshot clone + numpy scipy soundfile soxr; no torch)
 - `scripts/sfx.py` — fallback synthesized SFX track: soft mouse clicks on cuts (3 variants), ticks on checkmarks, sub booms
 - `scripts/shot-pass.py` — per-shot spacing pass (3 frames per shot, labeled, tiled) or a contact sheet every N s
+- `scripts/retime-voice.py` — new narration take → `tmap.json` anchors (difflib over two Whisper word lists) so cues written in old-voice seconds follow the new voice; `--selftest`
 - `scripts/avatar-sync.py` — re-times an AI-avatar clip's frames to the real narration (MFCC + DTW, or word anchors); drops the clip's own audio
 
 ## Production lessons (from shipped reels)
@@ -257,6 +268,11 @@ components when the concept needs something the kit does not have.
   on cuts, ~20 dB under the voice, typing ~25 dB under; offer no-music versions when they add
   music in-app. Synthesized typewriter clacks were rejected as "horrible and loud": use the
   earshot bank's laptop keys or a real CC0 typing recording, one key per character.
+- **Real footage over cards:** audiences reject "slides"; the approved looks were paper collage
+  over real photos and cinema documentary over real footage (licensed stock from the user's
+  Canva, own camera, Commons). Graphics only to explain.
+- **Hook tests:** same video, same caption body, change only the on-screen hook and the first
+  caption line; publish as trial Reels and compare watch time and sends/saves after 48 h.
 - **Renders on small disks:** render one client with `--public-dir` holding only its assets
   (each bundle copies the whole `public/`) and delete `remotion-webpack-bundle-*` /
   `remotion-*-assets*` from the temp folder after renders.

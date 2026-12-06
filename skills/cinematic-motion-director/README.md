@@ -46,6 +46,11 @@ Esta skill faz o agente trabalhar como um **diretor de arte + motion designer s�
 - 🎼 **Trilha e efeitos gerados no código** — `synth-score.py` (trilha original que abaixa sob a voz) e `sfx.py` (cliques de mouse suaves nas transições), sem risco de direitos.
 - 🧑‍💻 **Avatar sincronizado** — `avatar-sync.py` reencaixa os quadros do avatar de IA na sua narração real.
 - 🇧🇷 **10 prompts prontos em português** — em `templates/prompts-pt.md`, com cortes nomeados e tempos.
+- ✂️ **Corte de fala que não come sílaba** — o corte cai no mínimo de energia (±150 ms), borda sem silêncio é conferida por bandas (fricativa × pausa) e toda borda do vídeo final é auditada; acelerar entrevista 1,05x do jeito certo e ElevenLabs com `atempo` leve (`references/speech-editing.md`).
+- 🔁 **Voz nova sem refazer a edição** — `retime-voice.py` alinha a narração antiga com a nova e as ~200 marcações de cena se reposicionam sozinhas; "demore mais aqui" vira silêncio inserido na voz, não animação esticada.
+- 🌐 **Pega imagens e vídeos reais** — controla o Chrome do usuário, baixa vídeos do Canva Pro ("definir como plano de fundo" → MP4 por página), fotos do Wikimedia/Openverse com crédito, estuda referência do YouTube pelos storyboards e confere a licença de beat "free" antes de usar (`references/asset-sourcing.md`).
+- 📲 **Entrega como o cliente revisa** — cópia ≤ 30 MB pro celular calculada por bitrate, capa embutida, legenda colada na resposta, versão sem música e muda, Instagram (zona 4:5, ≤ 3:00, Reels de teste pela API pra testar ganchos) e YouTube (CRF 14, capítulos, conferência pós-publicação) (`references/review-and-delivery.md`).
+- 🗞️ **Estilos aprovados de verdade** — Colagem de papel (Vox) e Documentário cinema na biblioteca de estilos, com números.
 - 🔍 **Revisa o próprio trabalho** — storyboard para você aprovar antes do render, um **crítico de ritmo** que mede o vídeo renderizado e um **crítico independente** que dá nota e decide "pode publicar" ou "mais uma passada".
 
 <img src="../../assets/cinematic-motion-director/frames.jpg" alt="Quadros do vídeo demo: hook, contraste de curvas, pipeline, quadro a quadro, CTA" />
@@ -243,6 +248,9 @@ cinematic-motion-director/
 │   ├── talking-head-captions.md  # vídeo de fala: Whisper, estilos de legenda, cortes, overlays
 │   ├── scene-recipes.md          # 18 receitas de cena com números, proibições padrão, armadilhas
 │   ├── voiceover-and-footage.md  # montagem sobre a voz, cortes do YouTube, direitos, plano de edição
+│   ├── speech-editing.md         # corte de fala preciso, velocidade, cadeia de voz, voz nova sem refazer tempos
+│   ├── asset-sourcing.md         # Chrome, Canva, Commons/Openverse, referência do YouTube, licença de beats
+│   ├── review-and-delivery.md    # revisão do cliente, entrega pro celular, Instagram, YouTube, disco cheio
 │   └── reference-library.md      # BUCK, Ordinary Folk, School of Motion… e o que extrair
 ├── templates/
 │   ├── director-brief.md         # transforma pedido vago em brief de diretor (6 partes)
@@ -258,6 +266,7 @@ cinematic-motion-director/
     ├── voice-map.mjs             # sua voz → palavras, frases e pausas (ElevenLabs, roteiro, Whisper)
     ├── footage.mjs               # buscar · baixar (CC) · importar · achar trechos · cortar · créditos
     ├── cut-breaths.py            # tira respiros e pausas da gravação, acelera, mapa de tempo, --verify
+    ├── retime-voice.py           # narração nova → mapa de tempo (cenas antigas seguem a voz nova), --selftest
     └── lib/media.mjs             # helpers sem dependências (ffmpeg do próprio Remotion)
 ```
 
@@ -287,6 +296,7 @@ cinematic-motion-director/
 - Demo "voz + cortes" renderizada com áudio: narração PT-BR (formato de saída do ElevenLabs com timestamps), b-roll, trecho com áudio original, legendas e créditos — loudness da narração e do trecho original igualadas (−13,30 vs −13,27 LUFS)
 - `voice-map.mjs`: caminhos "alinhamento ElevenLabs" e "só roteiro + áudio" testados (frases batem com ≤ 0,16 s de diferença); Whisper local implementado, não testado (download de ~466 MB)
 - `footage.mjs`: busca Creative Commons no YouTube testada; `import`, `moments`, `clip --match` e `credits` testados. O download (`fetch`) foi bloqueado pelo YouTube nesta rede ("confirme que não é um robô") — a skill trata isso com mensagem clara e alternativas, sem contornar
+- `retime-voice.py --selftest` passa (inserção de palavras desloca só o trecho seguinte, inclinação 1 fora das âncoras)
 - `cut-breaths.py` testado num talking head real de 60,7 s (vídeo de WhatsApp, PT-BR): tirou 8,8 s de respiros/pausas, com 1.10x ficou com 47,2 s, `--verify` passou (similaridade 0,972, nenhuma sequência de palavras perdida). Teste negativo: corte agressivo de propósito → `--verify` falhou e listou as frases perdidas
 - Regra de espaçamento (zero sobreposição) e revisão de 3 quadros por cena aplicadas num Reel de tela dividida de 35 cenas: a revisão achou 6 sobreposições que o storyboard de 1 quadro/segundo não mostrava
 - Demo "1 forma, 0 cortes" renderizada com áudio: `MorphBox`, `Cursor`, `Handoff`, `Typewriter`, `springSteps`, `beatPulse` — 3/3 mudanças na batida, emenda do loop 0,0027 vs 0,0032 dos quadros vizinhos, 7 rodadas de crítico independente até "ship"

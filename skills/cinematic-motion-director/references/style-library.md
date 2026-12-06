@@ -38,6 +38,8 @@ under a new name (§4).
 | channel/podcast/event opener, 6–10 s, logo hit | Chrome Vignette |
 | vertical show-like captions, pop words, auditorium energy | Variety Captions |
 | music video where every word is on the beat | Kinetic Lyric (see `lyric-and-word-sync.md`) |
+| creator explainer, news or carousel with real photos and warmth | Paper Collage (Vox-like) |
+| long narrated YouTube piece or series, real footage, cinema feel | Documentary (cinema) |
 | a character acting a small story | Ink Character (see `character-animation.md`) |
 | founder/creator talking + motion panel | Split Screen Studio |
 | collage, paper, tactile editorial | Paper Collage |
@@ -106,8 +108,38 @@ Creative seed may override the accent hex and nothing else.
 ### Split Screen Studio
 - Motion panel top (≈ 1020 px), camera bottom (≈ 900 px), captions on the seam. Whole head always visible (see `talking-head-captions.md`).
 
-### Paper Collage
-- Torn-paper masks, cut-out photos with white borders and drop shadows, hand-written labels, stop-motion feel at 12 fps for the collage layer only (`Math.floor(frame/2)*2`).
+### Paper Collage (Vox-like)
+- **Use:** explainers, news, stories and carousels that need warmth and real photos; the most
+  requested style for creator content in 2026.
+- **Base:** grid paper with grain (`feTurbulence`, animated, 6–8 % opacity), real photos — several
+  **full-frame** with paper pieces glued on top (few photos = reads as "cards"), people in the
+  news as halftone B&W cut-outs, credit on screen.
+- **Paper:** torn edges via `clip-path: polygon(...)` from a **seeded** RNG (every render
+  identical; editing one slide never re-tears the others), tape strips, hard drop shadow.
+- **Marks:** yellow highlighter under key words (`scaleX` 0→1 in 8 frames, origin left), a
+  hand-drawn pen circle/underline in the brand accent (`strokeDashoffset` over 12 frames,
+  6 px, round caps), pixel/stencil label font.
+- **Motion signature:** locked camera, scene zoom ≤ 1.00→1.06; collage layer in stop-motion
+  (position/rotation quantised every 2 frames, `Math.floor(frame/2)*2`, ±0.6° jitter). Camera
+  moves break the "desk of paper" illusion.
+- **Ransom-note letters:** per letter a seeded font/paper/colour/rotation/torn polygon; keep
+  each word in a `nowrap` container scaled to fit the width (the first version broke words).
+- **Strip width by character count** (≈ 0.62 × font size per char for a heavy grotesk); long
+  text becomes two strips, never a smaller font.
+- **Video variant:** real footage (licensed stock, own camera) full frame with torn strips +
+  tape + highlighter over it; documentary pacing (J/L cuts, slow push-ins, calm before a reveal,
+  fast montage after).
+- **Prohibited:** camera shake, glossy gradients, 3D, neon, code rain, on-screen series labels.
+
+### Documentary (cinema)
+- **Use:** long YouTube explainers and series (3–6 min) with narration.
+- **Motion signature:** full-frame real footage and archival photos (contain on a blurred
+  copy for portraits), cinema bars occasionally, key titles as a hard cut to black with big
+  white type and a thin accent line, small windows/three panels now and then, graphics only to
+  explain. J/L cuts, match cuts, speed ramps, slow push-ins.
+- **Sound:** orchestral/cinematic bed with a stop-down before each reveal; memes/reaction
+  clips ≤ 2 s with picture + sound, after a setup line and a beat of silence.
+- **Captions:** burned in + `.srt` for YouTube, text from the approved script (not Whisper).
 
 ### Kinetic Lyric · Ink Character
 - See `lyric-and-word-sync.md` and `character-animation.md`.
