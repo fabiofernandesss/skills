@@ -1,7 +1,7 @@
 interface:
   display_name: "Cinematic Motion Director"
-  short_description: "Art-directed motion design videos and ad creatives in code (Remotion)"
+  short_description: "Art-directed videos in code (Remotion): reels, explainers, ads, talking heads, documentaries"
   brand_color: "#FF4D1C"
-  default_prompt: "Turn this script into a premium motion design Reel: write the art direction and storyboard first, then build it in Remotion and render it."
+  default_prompt: "Make a 15-30 s vertical video from this idea or script: write the brief, direction and storyboard, build it in Remotion, run the review gate (contact sheet, rhythm audit, technical check) and render the MP4."
 policy:
   allow_implicit_invocation: true

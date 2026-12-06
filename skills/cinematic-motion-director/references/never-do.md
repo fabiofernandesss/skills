@@ -30,8 +30,8 @@ storyboard and again before the final render. Each rule says what went wrong and
 
 ## Color, type and brand
 
-- **Never use a second accent color** for a creator with one (Fabio: Claude orange only — green
-  and red highlights read as "not my identity").
+- **Never use a second accent color** for a creator with one (a single-accent creator rejected green
+  and red highlights as "not my identity").
 - **Never switch a light-theme brand to a dark "terminal" look** because the topic is tech.
 - **Never add a second font family** (mono for typewriter text, kickers) when the identity is
   one family; vary weight and size instead.

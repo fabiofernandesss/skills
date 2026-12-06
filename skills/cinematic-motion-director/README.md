@@ -46,6 +46,8 @@ Esta skill faz o agente trabalhar como um **diretor de arte + motion designer s�
 - 🎼 **Trilha e efeitos gerados no código** — `synth-score.py` (trilha original que abaixa sob a voz) e `sfx.py` (cliques de mouse suaves nas transições), sem risco de direitos.
 - 🧑‍💻 **Avatar sincronizado** — `avatar-sync.py` reencaixa os quadros do avatar de IA na sua narração real.
 - 🇧🇷 **10 prompts prontos em português** — em `templates/prompts-pt.md`, com cortes nomeados e tempos.
+- 🎞️ **Documentário e vídeo narrado** — história antes da imagem (tese em 1 linha, espinha de 3–6 ideias, valor antes da prova), cada sobreposição presa a uma frase falada e não a um segundo, legendas agrupadas por pausa (150 ms por palavra no tom documentário), níveis de efeito sonoro medidos, manifesto de imagens reais com fonte em todo número, e o portão técnico final (preto, silêncio, LUFS) (`references/documentary.md`).
+- ⚡ **Funciona de primeira no Claude Code e no Codex** — cabeçalho válido, descrição curta que diz quando usar, padrões prontos para pedido curto ("faz um reel sobre X"), uma só parada de aprovação (nenhuma quando roda sozinho) e revisão obrigatória que só precisa do Remotion (`scripts/README.md`).
 - ✂️ **Corte de fala que não come sílaba** — o corte cai no mínimo de energia (±150 ms), borda sem silêncio é conferida por bandas (fricativa × pausa) e toda borda do vídeo final é auditada; acelerar entrevista 1,05x do jeito certo e ElevenLabs com `atempo` leve (`references/speech-editing.md`).
 - 🔁 **Voz nova sem refazer a edição** — `retime-voice.py` alinha a narração antiga com a nova e as ~200 marcações de cena se reposicionam sozinhas; "demore mais aqui" vira silêncio inserido na voz, não animação esticada.
 - 🌐 **Pega imagens e vídeos reais** — controla o Chrome do usuário, baixa vídeos do Canva Pro ("definir como plano de fundo" → MP4 por página), fotos do Wikimedia/Openverse com crédito, estuda referência do YouTube pelos storyboards e confere a licença de beat "free" antes de usar (`references/asset-sourcing.md`).
@@ -248,6 +250,8 @@ cinematic-motion-director/
 │   ├── talking-head-captions.md  # vídeo de fala: Whisper, estilos de legenda, cortes, overlays
 │   ├── scene-recipes.md          # 18 receitas de cena com números, proibições padrão, armadilhas
 │   ├── voiceover-and-footage.md  # montagem sobre a voz, cortes do YouTube, direitos, plano de edição
+│   ├── documentary.md            # documentário/narrado: história, gramática visual, tempo, legenda, som, fatos, portões
+│   ├── production-lessons.md     # o que funcionou em vídeos sociais publicados
 │   ├── speech-editing.md         # corte de fala preciso, velocidade, cadeia de voz, voz nova sem refazer tempos
 │   ├── asset-sourcing.md         # Chrome, Canva, Commons/Openverse, referência do YouTube, licença de beats
 │   ├── review-and-delivery.md    # revisão do cliente, entrega pro celular, Instagram, YouTube, disco cheio

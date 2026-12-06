@@ -85,7 +85,7 @@ Aponte o PIOR trecho com o tempo exato, corrija só ele, renderize de novo e par
 Use a skill cinematic-motion-director (references/talking-head-effects.md). Vídeo: [MP4 meu falando].
 Rode person-matte.py e me proponha 1 efeito a cada frase de impacto, cada um de 1,5 a 4 s, começando na palavra que dá nome a ele:
 palavra gigante atrás da cabeça em "[PALAVRA]", checklist embaixo do queixo nos itens "[A | B | C]", cards orbitando quando eu falar "[...]".
-Nada cobre o rosto; zoom no máximo 2x; me mostre um quadro do meio de cada efeito antes do render. Minha identidade: Switzer, laranja #D97757.
+Nada cobre o rosto; zoom no máximo 2x; me mostre um quadro do meio de cada efeito antes do render. Minha identidade: [FONTE], cor [#HEX].
 ```
 
 ## 12. Uma cena feita por outra skill dentro do meu Reels

@@ -3,6 +3,36 @@
 How real clients review (often on a phone, by voice, in short bursts) and what to deliver so a
 version never gets rejected for something you could have caught.
 
+## 0. The review passes in full
+
+SKILL.md lists the required gate. These are the full passes, in order; each is measured, not
+imagined.
+
+1. **Contact sheet** — `node <skill-dir>/scripts/review-frames.mjs --comp X --every 1 --sheet`:
+   one still per second in one image. Look for framing, safe zones, legibility, hierarchy,
+   collisions, unfinished animations on holds, an empty frame 0.
+2. **Rhythm critic** — after a render, `node <skill-dir>/scripts/rhythm-audit.mjs out/video.mp4
+   [--audio voice.mp3] [--beats beats.json] [--loop]`: motion-energy curve, cuts, shot
+   lengths, dead stretches, calm-frame ratio, cuts vs voice pauses, cuts vs beats,
+   single-frame pops, loop seam. Flags are questions: look at those moments, fix, re-render.
+3. **Independent critic** — the builder never grades its own work. With subagents, give a
+   fresh one only the brief, the sheet (`--every 0.25` near transitions) and the audit, nothing
+   about what you fixed. It returns a timestamped problem list, a 1–10 score per scene and a
+   verdict: **ship** or **one more pass**. Without subagents, re-read the brief and do it
+   yourself as a harsh director. A demo once passed the audit with no flags and still scored
+   4/10 with a fresh critic: timing is measurable, taste is not — run both.
+4. **Spacing pass** — 3 frames per shot (start + 0.3 s, middle, end, the peak of any grow),
+   inspected one by one for overlaps (`scripts/shot-pass.py out/video.mp4 shots.json`, or
+   `review-frames.mjs --every 0.25` around each shot if Pillow is missing). Repeat after every
+   layout or timing change. See `spacing-and-layout.md`.
+5. **One-fix loop** — each further round: sheet at 1 frame / 2 s, score the hook in the first
+   0.5 s, phone legibility, music ↔ cuts, "does any frame look like a template"; name the
+   **worst stretch with its exact time, fix only that, re-render, stop**. Redoing everything
+   throws away what worked.
+6. **People and facts** — see §2 below.
+
+Use `templates/quality-checklist.md` as the tick list.
+
 ## 1. Before anything renders
 
 - Copy before pixels: on-screen text / caption / script approved line by line, then images.

@@ -150,7 +150,7 @@ calculateMetadata: async ({ props }) => {
 
 ## 7. Narration from a local TTS voice clone (VoiceStudio / OmniVoice)
 
-Shipped on the Jéssica Tavares ads (Nov 2026). The generator is fast to iterate but has three
+Shipped on a client's ad series (Nov 2026). The generator is fast to iterate but has three
 defects that a transcript check does not catch, because Whisper fills the missing sound in:
 
 1. **One line per request.** Long text times out (~300 s); generate paragraph by paragraph and

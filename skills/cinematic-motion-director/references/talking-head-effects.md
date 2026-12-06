@@ -78,9 +78,9 @@ grid of all effects with a comment CTA. Proof-of-tool format: the command is the
 Both: the CTA is "comment WORD and I send it" over a mockup of the profile/DM — use it only when
 the user really sends something.
 
-## 4. Fabio's defaults on top
+## 4. Example creator defaults on top
 
-Light identity still applies to graphics (ivory cards, ink text, Claude orange #D97757 as the
-only accent, Switzer); the footage keeps its own look. Real typing / click SFX from
+Light identity still applies to graphics (e.g. light cards, ink text, the creator's single accent
+colour and font); the footage keeps its own look. Real typing / click SFX from
 `scripts/sfx-earshot.py` on typed commands and button presses. Captions stay below the face
 and above the safe bottom area.

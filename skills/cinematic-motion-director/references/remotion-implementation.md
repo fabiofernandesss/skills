@@ -11,7 +11,7 @@ New project (empty folder):
 ```bash
 npx create-video@latest --yes --blank --no-tailwind my-video
 cd my-video
-npx remotion add @remotion/transitions @remotion/google-fonts
+npx remotion add @remotion/transitions @remotion/google-fonts @remotion/media
 ```
 
 `npx remotion add <pkg>` installs the version matching the project's Remotion. All

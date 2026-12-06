@@ -58,7 +58,7 @@ land just after it [measured].
 - **Not a hit on every cut** in music-led films: pro films put no measurable hit on every cut;
   dense music covers them [measured]. Accents go to the reveal, the key UI action, section
   changes [practice].
-- **Voice-led Reels without music** (Fabio's default) are the exception: a sparse soundtrack
+- **Voice-led Reels without music** (a common creator choice) are the exception: a sparse soundtrack
   needs a soft sound on every cut, so soft clicks on cuts are right — at 20 dB under the voice.
 - Salient hits ~1.2–1.7 per second total in pro films [measured]; more effects is not better.
 - **One gesture at a time.** A run of UI sounds keeps its gap and ends on one accent (confirm
@@ -151,7 +151,7 @@ EARSHOT_THREADS=3 -- earshot mcp` (models stay loaded; CLI reloads 20–40 s per
 
 **Real SFX (Clipwing, MIT) — puts each sound on the frame.** `git clone --depth 1
 https://github.com/Clipwing/skills.git`, copy `skills/real-sfx` to `~/.claude/skills/`,
-`python3 scripts/setup.py init --library main="$HOME/Sons" --uisfx --index`. Needs full FFmpeg
+`cd ~/.claude/skills/real-sfx && python3 scripts/setup.py init --library main="$HOME/Sons" --uisfx --index`. Needs full FFmpeg
 (Homebrew `ffmpeg-full`: drawtext + rubberband).
 - Event list is the precise path (`[{"t": 1.2, "type": "pop"}, …]` written by looking at the
   frames; `find_moments.py --fine` + `look.py` only to find candidates — auto drafts miss soft
@@ -169,7 +169,7 @@ Save the chosen sound per role as the brand kit and reuse it in every video.
 
 **Music bed from a real track** (what replaced the synthesized bed): cut to the voice length,
 `loudnorm I=-19`, fade in 0.4 s / out 1.2 s, `sidechaincompress` keyed by the voice
-(threshold 0.02 linear ≈ −34 dBFS, ratio 3, attack 30, release 500) → bed ≈ −29 LUFS against a −16 LUFS voice
+(threshold 0.02 linear ≈ −34 dBFS, ratio 3, attack 30, release 500) → bed ≈ −29 LUFS against a −16 LUFS voice stem (before the −14 LUFS master)
 (~13 dB under; −32 was judged too low by the client); play it at volume 1 in Remotion (no second gain stage).
 
 **Before posting:** every sound CC0/PDM/CC BY checked on its page, none NC · CC BY credits ready
