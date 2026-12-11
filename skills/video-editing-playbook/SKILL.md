@@ -40,6 +40,7 @@ checks and delivery.
 | Cuts, splices, memes, freeze/flash checks | `references/cuts-and-splices.md` |
 | AI-generated footage and images (prompts, cost, what glitched) | `references/ai-footage.md` |
 | Style: what worked, what was rejected | `references/style-direction.md` |
+| Horizontal film → vertical cuts (crop per segment, lower-thirds, multi-speaker joins) | `references/vertical-cutdowns.md` |
 | Long-form series workflow (script → voice → Remotion → cuts) | `references/series-workflow.md` |
 | Publishing: limits, file size, boosting, cleanup | `references/publishing.md` |
 | Final checklist before delivery | `references/qa-checklist.md` |

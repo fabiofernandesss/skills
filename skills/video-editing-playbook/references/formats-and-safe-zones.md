@@ -11,6 +11,8 @@
 | Reel cover | 1080×1920 + 4:5 safe | Face/subject must survive the 4:5 grid crop. |
 | Meta "reels bonus" type programs | ≥ 10 s | Made 11 s reels: 3 scenes × 3.67 s. |
 
+Master quality for Reels/Shorts: H.264 CRF 12 (~10 Mb/s), AAC 320k 48 kHz, −14 LUFS (`loudnorm=I=-14:TP=-1:LRA=11`), faststart.
+
 ## Scaling 16:9 overlays into 4:3
 Overlays designed for 1920×1080 scaled 0.75 and centered. Full-frame backgrounds inside the overlay need
 `top:-180, height:1440` or a band shows. Panels take full height.

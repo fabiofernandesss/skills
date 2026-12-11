@@ -63,6 +63,19 @@ ffmpeg -i out.mp4 -vf "fps=0.5,drawbox=0:285:1080:1350:red:4,scale=270:-1,tile=6
 Exact frame N (seeking with `-ss` is imprecise around cuts): `-vf "select='eq(n\,N)'" -vframes 1`.
 Scene-cut list: `-vf "select='gt(scene,0.3)',showinfo"` or `scdet`; flag shots < 0.9 s.
 
+## Final mux: loudness + embedded cover
+```
+ffmpeg -i render.mkv -i cover.png -map 0:v -map 0:a -map 1:v -c:v:0 copy -c:v:1 png -disposition:v:1 attached_pic \
+  -af loudnorm=I=-14:TP=-1:LRA=11 -c:a aac -b:a 320k -ar 48000 -movflags +faststart out.mp4
+```
+Cover = frame 0 of the video (`remotion still --frame=0`), also exported as JPG (`-q:v 2`).
+
+## Shell gotchas
+- zsh does not word-split `for x in $LIST`: use an array `"${A[@]}"` or run the loop in `bash -c`.
+- ffmpeg inside `while read` eats stdin: add `-nostdin`.
+- `drawtext` escapes like `%{pts\:hms}` break easily: avoid them in batch scripts.
+- Never `rm` with a variable glob; never delete source films.
+
 ## Speed
 Video and audio together: `setpts=PTS/1.05` + `atempo=1.05`. Squeeze a long meme into 2 s:
 `setpts=PTS/k,atempo=k` (chain atempo filters if k > 2).

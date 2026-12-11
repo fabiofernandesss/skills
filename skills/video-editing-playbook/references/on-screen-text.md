@@ -20,6 +20,18 @@ in brand color (`*word*` markup in the script). Inside the safe zone, from y ≈
 - Burn in for YouTube episodes AND upload `.srt`.
 - Caption band above y 1500 on 9:16.
 
+## Word-by-word captions (talking/interview cuts)
+Blocks of ≤ 3 words, heavy sans (DM Sans 900, 80 px), top ≈ 1330 of 1920, dark brand plates, active word in the
+brand accent, keywords in a lighter tint. Hidden during the opening cover (~1.5 s).
+
+## Lower-thirds
+Name on a dark plate (mono) + role on a brand plate, top ≈ 1150, enters +0.07 s after the cut, lasts ~2.6 s.
+
+## Covers and end cards
+- Cover title at the bottom; never over the face.
+- With torn-paper art, keep ≥ 28 px clearance so the logo isn't clipped.
+- End card in brand color with a big faint logo watermark (opacity 0.06–0.09, slow drift) + subscribe CTA.
+
 ## Motion rules for text
 - No jitter/shake on titles (one "impact" shake on a key title is the only exception).
 - Typed quotes: reserve the full layout (rest of the text invisible) so lines don't jump; finish typing early

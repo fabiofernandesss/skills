@@ -25,6 +25,15 @@
 11. **Delivery folder:** YouTube MP4 1080p + `.srt` + thumbnail + texts (title, description, tags) / Instagram MP4 +
     caption / Shorts. After publishing and checking, delete renders and intermediates (keep sources, scripts, music, texts).
 
+## Remotion render flags that survived
+`npx remotion render src/index.ts <Comp> out/x.mkv --codec h264-mkv --crf 12 --image-format jpeg --jpeg-quality 95 --concurrency 2`
+- `--x264-preset slow` hangs: "FFmpeg closed its Remotion shared-memory ACK pipe with N frame(s) pending". Remove it.
+- `h264-mkv` skips the fast-start copy (saves disk); mux to MP4 at the end.
+- High concurrency + PNG frames fill RAM → swap fills the disk → render dies.
+- Variants (Reels/Shorts) = same composition with a prop (`shorts: boolean`) and two `<Composition>`s.
+- `interpolate` needs a strictly increasing inputRange: guard the last shot (`c1 > c0 ? interpolate(...) : 1.04`).
+- Several projects can share one `node_modules` via symlink.
+
 ## Rendering on a small disk
 - Each Remotion render copies `public/` — keep ≥ 3 GB free; use a per-episode public dir of hard links
   (`--public-dir`), a prebuilt bundle, render in halves with `--muted`, concat, mix audio in ffmpeg.

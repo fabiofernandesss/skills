@@ -31,7 +31,7 @@
 ## Sound effects
 Restrained: key clicks on typed text, hits on impact titles, one riser → silence → impact per video at most.
 Whooshes depend on the creator: one documentary series used soft whooshes on cuts; another project vetoed any
-transition sound. Ask or follow the existing series.
+transition sound. Ask or follow the existing series; when in doubt, none (at most a very quiet click).
 Mix example: voice + fx×0.7 (+ music bed for YouTube).
 
 ## Memes
