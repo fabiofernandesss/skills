@@ -4,7 +4,7 @@
 
 <br />
 
-[![Skills](https://img.shields.io/badge/skills-1-FF4D1C?style=for-the-badge&labelColor=0A0A0B)](#-catálogo)
+[![Skills](https://img.shields.io/badge/skills-2-FF4D1C?style=for-the-badge&labelColor=0A0A0B)](#-catálogo)
 [![Claude Code](https://img.shields.io/badge/Claude_Code-✓-D97757?style=for-the-badge&labelColor=0A0A0B)](#-instalação)
 [![Codex](https://img.shields.io/badge/Codex-✓-F4F1EA?style=for-the-badge&labelColor=0A0A0B)](#-instalação)
 [![Licença MIT](https://img.shields.io/badge/licença-MIT-C8FF3D?style=for-the-badge&labelColor=0A0A0B)](LICENSE)
@@ -46,6 +46,16 @@ npx skills add fabiofernandesss/skills --skill cinematic-motion-director
 ```
 
 Link direto: https://github.com/fabiofernandesss/skills/tree/main/skills/cinematic-motion-director
+
+### [✂️ Video Editing Playbook](skills/video-editing-playbook)
+
+Tudo o que aprendemos editando vídeos de verdade (Reels, Stories, B-roll com gancho, série documental no YouTube, cortes para impulsionar), organizado para outra IA ler: receitas de ffmpeg, texto na zona segura do Instagram, voz de IA (ElevenLabs) sem tags e acelerada, corte no silêncio real, memes, música, checagem de quadro congelado e de flash, vídeo gerado por IA, limites de publicação e checklist final. Cada regra vem de um vídeo reprovado.
+
+`ffmpeg` `reels` `youtube` `cortes` `legendas` `checklist`
+
+```bash
+npx skills add fabiofernandesss/skills --skill video-editing-playbook
+```
 
 > Novas skills chegam aqui. ⭐ Dê uma estrela no repositório para acompanhar.
 
@@ -104,7 +114,8 @@ O agente vê apenas o nome e a descrição de cada skill até a tarefa pedir; a�
 ```
 .
 ├── skills/                         # uma pasta por skill (é isso que é instalado)
-│   └── cinematic-motion-director/
+│   ├── cinematic-motion-director/
+│   └── video-editing-playbook/
 ├── showcase/                       # projetos que provam e demonstram cada skill
 │   └── cinematic-motion-director/  # vídeo demo, banner e template de anúncio (Remotion)
 └── assets/                         # imagens e vídeos usados nos READMEs
